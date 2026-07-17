@@ -1,0 +1,365 @@
+#:import hex kivy.utils.get_color_from_hex
+#:set OCEAN_DARK hex('03045E')
+#:set OCEAN_BLUE hex('0077B6')
+#:set OCEAN_LIGHT hex('90E0EF')
+
+<MainMenuScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        canvas.before:
+            Color:
+                rgba: OCEAN_DARK
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        Label:
+            text: app.lang.get("app_title") if hasattr(app, 'lang') else "TUKO PAMOJA"
+            color: 1,1,1,1
+            font_size: '24sp'
+        GridLayout:
+            cols: 2
+            spacing: 10
+            padding: 20
+            Button:
+                text: app.lang.get("checkin_btn") if hasattr(app, 'lang') else "Jisikiaje Leo?"
+                on_release: app.root.current = 'checkin'
+                background_color: OCEAN_BLUE
+            Button:
+                text: app.lang.get("wall_btn") if hasattr(app, 'lang') else "Ukuta wa Matumaini"
+                on_release: app.root.current = 'wall'
+                background_color: OCEAN_BLUE
+            Button:
+                text: app.lang.get("dashboard_btn") if hasattr(app, 'lang') else "Dashibodi"
+                on_release: app.root.current = 'dashboard'
+                background_color: OCEAN_BLUE
+            Button:
+                text: app.lang.get("games_btn") if hasattr(app, 'lang') else "Michezo ya Utulivu"
+                on_release: app.root.current = 'games_menu'
+                background_color: OCEAN_BLUE
+            Button:
+                text: app.lang.get("afya_btn") if hasattr(app, 'lang') else "Afya Pulse"
+                on_release: app.root.current = 'afya'
+                background_color: OCEAN_BLUE
+            Button:
+                text: app.lang.get("research_btn") if hasattr(app, 'lang') else "Data ya Utafiti"
+                on_release: app.root.current = 'research'
+                background_color: OCEAN_BLUE
+            Button:
+                text: app.lang.get("settings_btn") if hasattr(app, 'lang') else "Mipangilio"
+                on_release: app.root.current = 'settings'
+                background_color: OCEAN_BLUE
+            Button:
+                text: app.lang.get("donate_btn") if hasattr(app, 'lang') else "Changia"
+                on_release: app.root.current = 'donate'
+                background_color: OCEAN_BLUE
+            Button:
+                text: app.lang.get("admin_btn") if hasattr(app, 'lang') else "Msimamizi"
+                on_release: app.root.current = 'admin'
+                background_color: OCEAN_BLUE
+            Button:
+                text: app.lang.get("about_btn") if hasattr(app, 'lang') else "Kuhusu"
+                on_release: app.root.current = 'about'
+                background_color: OCEAN_BLUE
+            Button:
+                text: "English / Kiswahili"
+                on_release: root.toggle_language()
+                background_color: OCEAN_LIGHT
+
+<CheckInScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        Label:
+            text: app.lang.get("mood_prompt") if hasattr(app, 'lang') else "Je, unajisikiaje leo? (1-5)"
+            font_size: '18sp'
+            color: OCEAN_DARK
+        Slider:
+            id: mood_slider
+            min: 1
+            max: 5
+            value: 3
+            step: 1
+        Label:
+            id: mood_label
+        Label:
+            text: app.lang.get("cause_label") if hasattr(app, 'lang') else "Chanzo (chagua):"
+            color: OCEAN_DARK
+        GridLayout:
+            cols: 3
+            ToggleButton:
+                id: cause_hunger
+                text: app.lang.get("cause_hunger") if hasattr(app, 'lang') else "Njaa"
+            ToggleButton:
+                id: cause_school
+                text: app.lang.get("cause_school") if hasattr(app, 'lang') else "Ada"
+            ToggleButton:
+                id: cause_medical
+                text: app.lang.get("cause_medical") if hasattr(app, 'lang') else "Matibabu"
+            ToggleButton:
+                id: cause_climate
+                text: app.lang.get("cause_climate") if hasattr(app, 'lang') else "Hali ya hewa"
+            ToggleButton:
+                id: cause_family
+                text: app.lang.get("cause_family") if hasattr(app, 'lang') else "Familia"
+            ToggleButton:
+                id: cause_job
+                text: app.lang.get("cause_job") if hasattr(app, 'lang') else "Kazi"
+        TextInput:
+            id: location_input
+            hint_text: app.lang.get("location_hint") if hasattr(app, 'lang') else "Eneo lako (mfano: Kigumo)"
+        TextInput:
+            id: journal_input
+            hint_text: app.lang.get("journal_hint") if hasattr(app, 'lang') else "Andika chochote (si lazima)..."
+        Button:
+            text: app.lang.get("submit_btn") if hasattr(app, 'lang') else "Wasilisha"
+            on_release: root.submit_checkin()
+            background_color: OCEAN_BLUE
+        Label:
+            id: result_label
+            text: ""
+
+<HopeWallScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        Label:
+            text: app.lang.get("wall_title") if hasattr(app, 'lang') else "Ukuta wa Matumaini"
+            font_size: '20sp'
+            color: OCEAN_DARK
+        TextInput:
+            id: post_alias
+            hint_text: "Jina la utambulisho (si lazima)"
+            size_hint_y: 0.1
+        TextInput:
+            id: post_message
+            hint_text: app.lang.get("post_hint") if hasattr(app, 'lang') else "Andika ujumbe wa kutia moyo..."
+        Button:
+            text: app.lang.get("post_btn") if hasattr(app, 'lang') else "Chapisha"
+            on_release: root.add_post()
+            background_color: OCEAN_BLUE
+        ScrollView:
+            BoxLayout:
+                id: posts_container
+                orientation: 'vertical'
+
+<GamesMenuScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        canvas.before:
+            Color:
+                rgba: OCEAN_DARK
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        Label:
+            text: "Michezo ya Utulivu / Calming Games"
+            color: 1,1,1,1
+            font_size: '20sp'
+        Button:
+            text: "Panga Mawazo (Thought Sorter)"
+            on_release: app.root.current = 'thought_sorter'
+            background_color: OCEAN_BLUE
+        Button:
+            text: "Pumua na Maua (Breathing Flower)"
+            on_release: app.root.current = 'breathing_flower'
+            background_color: OCEAN_BLUE
+        Button:
+            text: "Rudi Nyumbani"
+            on_release: app.root.current = 'main'
+            background_color: OCEAN_LIGHT
+
+<ThoughtSorterScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        canvas.before:
+            Color:
+                rgba: OCEAN_LIGHT
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        Label:
+            id: negative_label
+            text: ''
+            font_size: '20sp'
+            color: OCEAN_DARK
+        Button:
+            text: "Achia / Release"
+            on_release: root.release_thought()
+            background_color: OCEAN_BLUE
+        Label:
+            id: positive_label
+            text: ''
+            font_size: '22sp'
+            bold: True
+        Button:
+            text: "Wazo Jipya / New Thought"
+            on_release: root.new_thought()
+            background_color: OCEAN_BLUE
+        Button:
+            text: "Rudi"
+            on_release: app.root.current = 'games_menu'
+
+<BreathingFlowerScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        canvas.before:
+            Color:
+                rgba: OCEAN_LIGHT
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        Label:
+            id: flower_label
+            text: "🌱"
+            font_size: '80sp'
+        Label:
+            id: breath_instruction
+            text: "Bonyeza Anza"
+            font_size: '20sp'
+            color: OCEAN_DARK
+        Button:
+            text: "Anza / Start"
+            on_release: root.start_exercise()
+            background_color: OCEAN_BLUE
+        Button:
+            text: "Rudi"
+            on_release: app.root.current = 'games_menu'
+
+<DashboardScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        ScrollView:
+            size_hint_y: 0.3
+            BoxLayout:
+                id: stats_container
+                orientation: 'vertical'
+        MapView:
+            id: map_view
+            lat: -0.8167
+            lon: 36.9333
+            zoom: 12
+            size_hint_y: 0.6
+        Button:
+            text: "Refresh Heatmap"
+            size_hint_y: 0.1
+            on_release: root.on_enter()
+            background_color: (0, 0.47, 0.71, 1)
+
+<AfyaPulseScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 20
+        spacing: 10
+        canvas.before:
+            Color:
+                rgba: OCEAN_DARK
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        Label:
+            id: status_label
+            text: root.status_text
+            color: 1,1,1,1
+            font_size: '18sp'
+            size_hint_y: 0.1
+        Label:
+            text: app.lang.get("share_consent") if hasattr(app, 'lang') else "Data sent: date, general area, and movement trend."
+            color: 1,1,1,1
+            font_size: '12sp'
+            size_hint_y: 0.1
+        Button:
+            id: share_btn
+            text: app.lang.get("share_research") if hasattr(app, 'lang') else "Shiriki kwa Utafiti"
+            on_release: root.share_for_research()
+            background_color: OCEAN_BLUE
+            size_hint_y: 0.1
+        Label:
+            id: result_label
+            text: root.share_result
+            color: 1,1,1,1
+            size_hint_y: 0.05
+        Label:
+            text: "Historia / History"
+            color: 1,1,1,1
+            font_size: '16sp'
+            size_hint_y: 0.05
+        ScrollView:
+            BoxLayout:
+                id: history_container
+                orientation: 'vertical'
+                spacing: 2
+        Button:
+            text: "Rudi"
+            on_release: app.root.current = 'main'
+            background_color: OCEAN_LIGHT
+            size_hint_y: 0.1
+
+<ResearchDataScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        Label:
+            text: "Afya Pulse Research Data"
+            font_size: '20sp'
+            color: (0,0.47,0.71,1)
+            size_hint_y: 0.1
+        ScrollView:
+            BoxLayout:
+                id: data_container
+                orientation: 'vertical'
+                spacing: 2
+        Button:
+            text: "Refresh"
+            size_hint_y: 0.1
+            on_release: root.refresh()
+            background_color: (0,0.47,0.71,1)
+        Button:
+            text: "Rudi"
+            size_hint_y: 0.1
+            on_release: app.root.current = 'main'
+
+<SettingsScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 20
+        spacing: 10
+        Label:
+            text: "Email Settings (for Research)"
+            font_size: '18sp'
+            color: (0,0.47,0.71,1)
+        TextInput:
+            id: email_input
+            hint_text: "Email address (e.g., kiragukamau2004@gmail.com)"
+        TextInput:
+            id: password_input
+            hint_text: "Gmail App Password"
+            password: True
+        Button:
+            text: "Save"
+            on_release: root.save_credentials()
+            background_color: (0,0.47,0.71,1)
+        Button:
+            text: "Back"
+            on_release: app.root.current = 'main'
+
+<AdminScreen>:
+    BoxLayout:
+        id: login_box
+        orientation: 'vertical'
+        Label:
+            text: "Admin Login"
+        TextInput:
+            id: admin_password
+            password: True
+            hint_text: "Password"
+        Button:
+            text: "Login"
+            on_release: root.login()
+
+<DonateScreen>:
+    BoxLayout:
+        Label:
+            text: app.lang.get("donate_text") if hasattr(app, 'lang') else "Tuma M-Pesa kwa 0748203553\\nSamuel Kiragu Kamau"
+
+<AboutScreen>:
+    BoxLayout:
+        Label:
+            text: app.lang.get("about_text") if hasattr(app, 'lang') else "Tuko Pamoja v1.0"
+            halign: 'center'
