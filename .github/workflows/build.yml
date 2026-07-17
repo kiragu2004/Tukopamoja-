@@ -1,0 +1,48 @@
+name: Build APK
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Install Buildozer & dependencies
+        run: |
+          pip install buildozer cython
+          sudo apt update
+          sudo apt install -y python3-pip python3-virtualenv openjdk-17-jdk-headless \
+              autoconf libtool libffi-dev libssl-dev libltdl-dev
+      - name: Write buildozer.spec
+        run: |
+          cat > buildozer.spec << 'EOF'
+          [app]
+          title = Tuko Pamoja
+          package.name = tukopamoja
+          package.domain = org.tukopamoja
+          source.dir = .
+          source.include_exts = py,kv,tflite,txt,png,jpg,json
+          version = 1.0
+          requirements = python3,kivy,plyer,tflite-runtime,requests,kivy_garden.mapview
+          orientation = portrait
+          fullscreen = 0
+          android.permissions = INTERNET
+          android.api = 31
+          android.ndk = 25b
+          android.accept_sdk_license = True
+          android.archs = armeabi-v7a
+          android.allow_backup = True
+          [buildozer]
+          log_level = 2
+          warn_on_root = 0
+          EOF
+      - name: Build APK
+        run: yes | buildozer -v android debug
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: TukoPamoja-APK
+          path: bin/*.apk
